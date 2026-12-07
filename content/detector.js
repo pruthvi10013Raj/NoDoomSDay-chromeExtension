@@ -16,8 +16,16 @@ function getVideoDetails() {
 
 document.addEventListener("playing", (event) => {
     if (event.target instanceof HTMLVideoElement) {
-        console.log("NoDoomSDay: Video playing");
-        console.log("NoDoomSDay:", getVideoDetails());
+        const videoDetails = getVideoDetails();
+
+        if (!videoDetails) return;
+
+        chrome.runtime.sendMessage({
+            type: "VIDEO_PLAYING",
+            data: videoDetails
+        });
+
+        console.log("Video details sent:", videoDetails);
     }
 }, true);
 
