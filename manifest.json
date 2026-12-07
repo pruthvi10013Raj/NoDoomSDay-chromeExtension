@@ -14,6 +14,8 @@
         {
             "matches": ["https://www.youtube.com/*"],
             "js": [
+                "utils/selectors.js",
+                "content/replacer.js",
                 "content/detector.js",
                 "content/content.js"
             ],
