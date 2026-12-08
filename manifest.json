@@ -17,6 +17,7 @@
                 "utils/selectors.js",
                 "content/replacer.js",
                 "content/detector.js",
+                "content/observer.js",
                 "content/content.js"
             ],
             "run_at": "document_idle"

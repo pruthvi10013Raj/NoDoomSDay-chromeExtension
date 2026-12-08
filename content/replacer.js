@@ -7,35 +7,42 @@ function replaceRecommendations(focusVideo) {
 
     cards.forEach(card => {
 
-        // Replace thumbnail
         const images = card.querySelectorAll(
             "ytd-thumbnail img, yt-thumbnail-view-model img"
         );
 
         images.forEach(img => {
-            img.removeAttribute("srcset");
-            img.src = focusVideo.thumbnail;
+            if (img.hasAttribute("srcset")) {
+                img.removeAttribute("srcset");
+            }
+
+            if (img.src !== focusVideo.thumbnail) {
+                img.src = focusVideo.thumbnail;
+            }
         });
 
-        // Replace title
         const titles = card.querySelectorAll(
             "#video-title, .yt-lockup-metadata-view-model__title"
         );
 
         titles.forEach(title => {
-            title.textContent = focusVideo.title;
-            title.setAttribute("title", focusVideo.title);
+            if (title.textContent !== focusVideo.title) {
+                title.textContent = focusVideo.title;
+            }
+
+            if (title.title !== focusVideo.title) {
+                title.title = focusVideo.title;
+            }
         });
 
-        // Replace video links
         const links = card.querySelectorAll(
             'a[href*="/watch"]'
         );
 
         links.forEach(link => {
-            link.href = focusVideo.url;
+            if (link.href !== focusVideo.url) {
+                link.href = focusVideo.url;
+            }
         });
     });
-
-    console.log("NoDoomSDay: Cards processed:", cards.length);
 }

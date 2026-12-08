@@ -19,3 +19,5 @@ chrome.runtime.sendMessage({
 
     replaceRecommendations(currentFocusVideo);
 });
+
+startObserver();
